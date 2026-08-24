@@ -1,0 +1,17 @@
+# Build
+bin/
+obj/
+out/
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+*.userprefs
+
+# MAUI / outros
+*.keystore
+*.apk
+*.aab
+.DS_Store
