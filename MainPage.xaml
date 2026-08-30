@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DesafioMatematico.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30,20" Spacing="20">
+
+            <Label Text="Desafio Matemático"
+                   FontSize="32"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+
+            <Image Source="mathlogo.png"
+                   Aspect="AspectFit"
+                   HeightRequest="80"
+                   HorizontalOptions="Center"/>
+
+            <!-- ========== TELA DE CONFIGURAÇÃO ========== -->
+            <VerticalStackLayout x:Name="layoutConfig" Spacing="15">
+
+                <Label Text="Nível de Dificuldade" FontSize="18" FontAttributes="Bold"/>
+                <Picker x:Name="pickerDificuldade" Title="Selecione a dificuldade">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>Fácil (números de 1 a 10)</x:String>
+                            <x:String>Médio (números de 1 a 50)</x:String>
+                            <x:String>Difícil (números de 1 a 100)</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
+
+                <Label Text="Operações da Partida" FontSize="18" FontAttributes="Bold"/>
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" RowSpacing="5">
+                    <HorizontalStackLayout Spacing="5">
+                        <CheckBox x:Name="chkSoma" IsChecked="True"/>
+                        <Label Text="Adição (+)" VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout Grid.Column="1" Spacing="5">
+                        <CheckBox x:Name="chkSubtracao" IsChecked="True"/>
+                        <Label Text="Subtração (−)" VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout Grid.Row="1" Spacing="5">
+                        <CheckBox x:Name="chkMultiplicacao" IsChecked="True"/>
+                        <Label Text="Multiplicação (×)" VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout Grid.Row="1" Grid.Column="1" Spacing="5">
+                        <CheckBox x:Name="chkDivisao" IsChecked="True"/>
+                        <Label Text="Divisão (÷)" VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                </Grid>
+
+                <Button x:Name="btIniciar"
+                        Text="Iniciar Partida (10 questões)"
+                        Clicked="btIniciar_Clicked"/>
+            </VerticalStackLayout>
+
+            <!-- ========== TELA DO JOGO ========== -->
+            <VerticalStackLayout x:Name="layoutJogo" IsVisible="False" Spacing="15">
+
+                <Grid ColumnDefinitions="*,*" >
+                    <Label x:Name="lbProgresso" Text="Questão 1/10" FontSize="18" FontAttributes="Bold"/>
+                    <Label x:Name="lbPontos" Grid.Column="1" Text="Pontos: 0" FontSize="18" FontAttributes="Bold"
+                           HorizontalOptions="End"/>
+                </Grid>
+
+                <ProgressBar x:Name="pbTimer" Progress="1" HeightRequest="12"/>
+                <Label x:Name="lbTimer" Text="30s" FontSize="16" HorizontalOptions="Center"
+                       FontAttributes="Bold" TextColor="Green"/>
+
+                <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                    <Label x:Name="lb1" FontSize="34" Text="5"/>
+                    <Label x:Name="lb2" FontSize="34" Text="+"/>
+                    <Label x:Name="lb3" FontSize="34" Text="5"/>
+                    <Label x:Name="lbIgual" FontSize="34" Text="= ?"/>
+                </HorizontalStackLayout>
+
+                <Entry x:Name="txR"
+                       Placeholder="Digite a resposta aqui..."
+                       Keyboard="Numeric"
+                       HorizontalTextAlignment="Center"/>
+
+                <Button x:Name="btOK" Text="Conferir Resultado" Clicked="btOK_Clicked"/>
+
+                <Label x:Name="lbFeedback"
+                       Text=""
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"/>
+
+                <Image x:Name="imR"
+                       Source="question.png"
+                       Aspect="AspectFit"
+                       HeightRequest="90"
+                       HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+
+            <!-- ========== TELA FINAL ========== -->
+            <VerticalStackLayout x:Name="layoutFinal" IsVisible="False" Spacing="12">
+
+                <Label Text="Fim de Jogo!" FontSize="26" FontAttributes="Bold"
+                       HorizontalOptions="Center"/>
+
+                <Frame BorderColor="#512BD4" BackgroundColor="#F3EFFF" CornerRadius="10" Padding="15">
+                    <VerticalStackLayout Spacing="6">
+                        <Label x:Name="lbFinalAcertos" FontSize="17" Text="Acertos: 0"/>
+                        <Label x:Name="lbFinalErros" FontSize="17" Text="Erros: 0"/>
+                        <Label x:Name="lbFinalPontos" FontSize="17" FontAttributes="Bold" Text="Pontuação final: 0"/>
+                        <Label x:Name="lbClassificacao" FontSize="19" FontAttributes="Bold"
+                               TextColor="#512BD4" Text="Classificação: —"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Button x:Name="btReiniciar" Text="Jogar Novamente" Clicked="btReiniciar_Clicked"/>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
