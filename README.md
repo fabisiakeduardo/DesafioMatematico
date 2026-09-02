@@ -48,3 +48,12 @@ dotnet build -f net9.0-android
 ```
 
 ou abrir o projeto no Visual Studio e rodar em um emulador/dispositivo Android.
+
+## Prints
+
+Configuração da partida, tela de questão com o timer e validação de
+resposta vazia:
+
+![Configuração da partida](docs/desafio-01-config.png)
+![Questão durante a partida](docs/desafio-02-questao.png)
+![Validação de resposta](docs/desafio-03-feedback.png)
